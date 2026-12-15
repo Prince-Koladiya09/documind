@@ -1,0 +1,44 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Project data (generated at runtime)
+data/*
+!data/pdfs/
+data/pdfs/*
+!data/pdfs/.gitkeep
+results/*
+!results/.gitkeep
+!results/README.md
+models/
+*.faiss
+*.sqlite
+*.db
+
+# Notebooks / IDE / OS
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Docker
+qdrant_storage/
