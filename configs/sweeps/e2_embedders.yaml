@@ -1,0 +1,7 @@
+name: e2_embedders   # held constant: chunker, store. Needs requirements-ml.txt
+base: configs/default.yaml
+variants:
+  - {config_id: e2_gemini, embedder: gemini}
+  - {config_id: e2_bge, embedder: bge}
+  - {config_id: e2_e5, embedder: e5}
+  - {config_id: e2_minilm, embedder: minilm}

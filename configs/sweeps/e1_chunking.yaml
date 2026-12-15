@@ -1,0 +1,6 @@
+name: e1_chunking   # held constant: embedder, store, k
+base: configs/default.yaml
+variants:
+  - {config_id: e1_fixed, chunker: {type: fixed}}
+  - {config_id: e1_recursive, chunker: {type: recursive}}
+  - {config_id: e1_semantic, chunker: {type: semantic}}

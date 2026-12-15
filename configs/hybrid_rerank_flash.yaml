@@ -1,0 +1,9 @@
+# Example config from PRD section 9.2 (needs `docker compose up qdrant` and requirements-ml.txt)
+config_id: hybrid_rerank_flash
+chunker: {type: recursive, size: 800, overlap: 100}
+embedder: gemini
+store: qdrant
+retriever: {type: hybrid, dense_k: 20, bm25_k: 20, fusion: rrf}
+reranker: {model: BAAI/bge-reranker-base, top_n: 5}
+llm: {provider: gemini, tier: fast, temperature: 0.1}
+top_k: 5

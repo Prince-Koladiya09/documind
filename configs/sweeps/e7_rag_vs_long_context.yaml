@@ -1,0 +1,5 @@
+name: e7_rag_vs_long_context   # held constant: LLM. Use a single-document corpus or a small one
+base: configs/default.yaml
+variants:
+  - {config_id: e7_rag}
+  - {config_id: e7_long_context, mode: long_context}

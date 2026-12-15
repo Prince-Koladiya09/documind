@@ -1,0 +1,7 @@
+name: e3_chunk_size   # held constant: embedder
+base: configs/default.yaml
+variants:
+  - {config_id: e3_300, chunker: {size: 300, overlap: 40}}
+  - {config_id: e3_500, chunker: {size: 500, overlap: 60}}
+  - {config_id: e3_800, chunker: {size: 800, overlap: 100}}
+  - {config_id: e3_1200, chunker: {size: 1200, overlap: 150}}

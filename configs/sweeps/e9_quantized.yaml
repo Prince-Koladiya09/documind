@@ -1,0 +1,5 @@
+name: e9_quantized   # held constant: retriever. Needs a CUDA GPU + bitsandbytes; pick any chat model you can run
+base: configs/default.yaml
+variants:
+  - {config_id: e9_gemini_flash, llm: {provider: gemini, tier: fast}}
+  - {config_id: e9_local_4bit, llm: {provider: hf_local, model: "Qwen/Qwen2.5-1.5B-Instruct"}}

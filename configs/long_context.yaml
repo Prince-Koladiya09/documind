@@ -1,0 +1,4 @@
+# E7 baseline: full-document prompting with no retrieval
+config_id: long_context
+mode: long_context
+llm: {provider: gemini, tier: fast, temperature: 0.1}

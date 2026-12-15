@@ -1,0 +1,6 @@
+name: e10_dimensionality   # held constant: model
+base: configs/default.yaml
+variants:
+  - {config_id: e10_3072, embedding_dim: 3072}
+  - {config_id: e10_768, embedding_dim: 768}
+  - {config_id: e10_256, embedding_dim: 256}

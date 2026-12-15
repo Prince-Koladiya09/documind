@@ -1,0 +1,5 @@
+name: smoke_offline   # no API key needed (used by CI)
+base: configs/offline_demo.yaml
+variants:
+  - {config_id: smoke_dense, retriever: {type: dense}}
+  - {config_id: smoke_hybrid, retriever: {type: hybrid}}

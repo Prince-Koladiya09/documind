@@ -1,0 +1,6 @@
+name: e4_hybrid   # held constant: embedder, chunker
+base: configs/default.yaml
+variants:
+  - {config_id: e4_dense, retriever: {type: dense}}
+  - {config_id: e4_bm25, retriever: {type: bm25}}
+  - {config_id: e4_hybrid, retriever: {type: hybrid}}

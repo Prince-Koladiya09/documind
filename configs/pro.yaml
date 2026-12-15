@@ -1,0 +1,7 @@
+config_id: pro
+chunker: {type: recursive, size: 800, overlap: 100}
+embedder: gemini
+store: faiss
+retriever: {type: dense}
+llm: {provider: gemini, tier: pro, temperature: 0.1}
+top_k: 5

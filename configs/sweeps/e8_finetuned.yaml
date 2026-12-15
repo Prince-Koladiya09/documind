@@ -1,0 +1,5 @@
+name: e8_finetuned   # held constant: corpus, chunker. Train first: python scripts/finetune_embedder.py
+base: configs/default.yaml
+variants:
+  - {config_id: e8_base, embedder: "hf:sentence-transformers/all-MiniLM-L6-v2"}
+  - {config_id: e8_finetuned, embedder: "hf:models/docmind-minilm-ft"}

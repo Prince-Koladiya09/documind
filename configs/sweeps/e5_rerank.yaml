@@ -1,0 +1,5 @@
+name: e5_rerank   # held constant: retriever. Needs requirements-ml.txt
+base: configs/default.yaml
+variants:
+  - {config_id: e5_no_rerank, retriever: {type: hybrid}}
+  - {config_id: e5_rerank, retriever: {type: hybrid}, reranker: {model: BAAI/bge-reranker-base, top_n: 5}}

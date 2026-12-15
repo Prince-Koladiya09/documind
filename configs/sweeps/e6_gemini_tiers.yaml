@@ -1,0 +1,5 @@
+name: e6_gemini_tiers   # held constant: retriever
+base: configs/default.yaml
+variants:
+  - {config_id: e6_flash, llm: {tier: fast}}
+  - {config_id: e6_pro, llm: {tier: pro}}

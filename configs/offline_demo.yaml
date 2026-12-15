@@ -1,0 +1,8 @@
+# Runs with no API key: hashing embedder + fake LLM. For smoke tests and UI demos only.
+config_id: offline_demo
+chunker: {type: recursive, size: 300, overlap: 40}
+embedder: hashing
+store: faiss
+retriever: {type: hybrid}
+llm: {provider: fake}
+top_k: 4

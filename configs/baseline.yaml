@@ -1,0 +1,8 @@
+# Success-metric baseline: fixed-size chunks, dense only
+config_id: baseline
+chunker: {type: fixed, size: 800, overlap: 0}
+embedder: gemini
+store: faiss
+retriever: {type: dense}
+llm: {provider: gemini, tier: fast, temperature: 0.1}
+top_k: 5
