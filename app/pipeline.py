@@ -319,7 +319,10 @@ class RAGPipeline:
             except Exception as exc:  # noqa: BLE001
                 if not is_retryable(exc) or attempt == attempts - 1:
                     raise
-                log.warning("stream interrupted, retrying", extra={"fields": {"attempt": attempt + 1, "error": str(exc)}})
+                log.warning(
+                    "stream interrupted, retrying",
+                    extra={"fields": {"attempt": attempt + 1, "error": str(exc)}},
+                )
                 parts.clear()
                 yield {"reset": True}
                 time.sleep(2 * (attempt + 1))

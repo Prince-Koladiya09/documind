@@ -103,9 +103,7 @@ class GeminiClient(LLMClient):
             for attempt in range(STREAM_ATTEMPTS):
                 started = False
                 try:
-                    for chunk in self._client.models.generate_content_stream(
-                        model=model, contents=prompt, config=cfg
-                    ):
+                    for chunk in self._client.models.generate_content_stream(model=model, contents=prompt, config=cfg):
                         if chunk.text:
                             started = True
                             yield chunk.text
