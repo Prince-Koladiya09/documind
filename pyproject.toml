@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docmind"
+version = "1.0.0"
+description = "Gemini-powered RAG system with embedding and model benchmarking"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+include = ["app*", "eval*", "scripts*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["S101", "S607", "S603", "S311", "S324", "S608", "B008", "B905", "UP035"]  # asserts, non-crypto random, FastAPI Depends()
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E501"]
+"app/api/main.py" = ["E501"]
+"ui/*" = ["E402", "S113", "E501"]
+"app/embeddings/hashing.py" = ["S324"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["app", "eval"]
+omit = [
+  # need GPUs, heavy model downloads or external services; covered by manual / integration runs
+  "app/llm/hf_local.py", "app/embeddings/hf.py",
+  "app/retrieval/reranker.py", "app/stores/chroma_store.py", "app/stores/qdrant_store.py",
+  "eval/generate_questions.py", "eval/charts.py",
+]
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true

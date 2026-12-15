@@ -1,0 +1,9 @@
+# Heavy optional dependencies: open embedders, cross-encoder re-ranker, fine-tuning,
+# attention visualisation and 4-bit quantised local LLM (E2, E5, E8, E9, FR-35..38).
+sentence-transformers>=3.0,<6
+transformers>=4.44
+torch>=2.3
+bertviz>=1.4
+bitsandbytes>=0.43; sys_platform == "linux"
+accelerate>=0.33
+datasets>=2.20
